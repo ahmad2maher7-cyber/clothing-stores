@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════
-#   Laravel + PHP 8.3 + Nginx on Render
+#   Laravel + PHP 8.4 + Nginx on Render
 # ═══════════════════════════════════════════════════
 
 # ─────────────── Stage 1: Build Frontend ───────────────
@@ -28,6 +28,7 @@ RUN apk add --no-cache \
         unzip \
         oniguruma-dev \
         postgresql-dev \
+        mariadb-dev \
         icu-dev \
         nodejs \
         npm \
@@ -37,6 +38,7 @@ RUN apk add --no-cache \
         pdo \
         pdo_pgsql \
         pgsql \
+        pdo_mysql \
         mbstring \
         exif \
         pcntl \
@@ -45,6 +47,14 @@ RUN apk add --no-cache \
         intl \
         zip \
         opcache
+
+# ─── تفعيل وتحسين OPcache ───
+RUN echo "opcache.enable=1" >> /usr/local/etc/php/conf.d/opcache.ini \
+    && echo "opcache.memory_consumption=256" >> /usr/local/etc/php/conf.d/opcache.ini \
+    && echo "opcache.interned_strings_buffer=16" >> /usr/local/etc/php/conf.d/opcache.ini \
+    && echo "opcache.max_accelerated_files=20000" >> /usr/local/etc/php/conf.d/opcache.ini \
+    && echo "opcache.validate_timestamps=0" >> /usr/local/etc/php/conf.d/opcache.ini \
+    && echo "opcache.revalidate_freq=0" >> /usr/local/etc/php/conf.d/opcache.ini
 
 # Install Composer (latest)
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
