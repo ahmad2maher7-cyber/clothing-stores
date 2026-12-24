@@ -14,15 +14,13 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // ═══════════════════════════════════════════
-        //  Force HTTPS for all URLs
-        //  Required for Render / any HTTPS proxy
-        // ═══════════════════════════════════════════
-        
-        // Force HTTPS scheme
-        URL::forceScheme('https');
-        
-        // Force root URL
+        // Force HTTPS only in production (Render / any HTTPS proxy)
+        // or when the current request is already HTTPS.
+        if (app()->environment('production') || request()->isSecure()) {
+            URL::forceScheme('https');
+        }
+
+        // Force root URL (uses APP_URL)
         if ($rootUrl = config('app.url')) {
             URL::forceRootUrl($rootUrl);
         }
