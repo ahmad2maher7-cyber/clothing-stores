@@ -15,6 +15,8 @@ return new class extends Migration
     $table->id();
     $table->foreignId('store_id')->constrained('stores')->onDelete('cascade');
     $table->foreignId('customer_id')->constrained('users')->onDelete('cascade');
+    $table->string('name');
+$table->string('email');
     $table->string('subject');
     $table->text('message');
     $table->enum('status', ['open', 'closed'])->default('open');

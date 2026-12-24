@@ -11,10 +11,12 @@ class ContactMessage extends Model
 
     protected $fillable = [
         'store_id',
-        'customer_id',
-        'subject',
-        'message',
-        'status',
+    'customer_id',
+    'name',
+    'email',
+    'subject',
+    'message',
+    'status',
     ];
 
     public function store()

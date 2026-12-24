@@ -32,8 +32,8 @@ class PageController extends Controller
             'message.required' => 'الرسالة مطلوبة',
         ]);
 
-        // حفظ الرسالة (يمكن ربطها بمتجر لاحقاً)
-        // ContactMessage::create(...);
+        
+         ContactMessage::create($validated);
 
         return back()->with('success', 'تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.');
     }
